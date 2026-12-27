@@ -1,0 +1,41 @@
+# DSH Cordis patch template for dsh-travel-planner.
+# Run `npm run setup` to install the MCP runtime packages into ./runtime/,
+# then install this folder as a DSH bundle (or run `npm run setup -- --local`
+# to rewrite cordis.patch.yml with absolute paths for this machine).
+# The Amap key is supplied by the DSH credential store, never committed here.
+- insert:
+    - id: travelkit-12306-mcp
+      name: '@deepseek-ai/dsh-mcp-manager/server'
+      config:
+        serverName: travelkit_12306
+        transport: stdio
+        command: node
+        args:
+          - ./runtime/node_modules/12306-mcp/build/index.js
+        cwd: ./runtime
+        startupTimeoutMs: 20000
+        toolCallTimeoutMs: 45000
+        failOnStartupError: false
+    - id: travelkit-weather-mcp
+      name: '@deepseek-ai/dsh-mcp-manager/server'
+      config:
+        serverName: travelkit_weather
+        transport: stdio
+        command: node
+        args:
+          - ./runtime/node_modules/open-meteo-mcp-server/dist/index.js
+        cwd: ./runtime
+        startupTimeoutMs: 20000
+        toolCallTimeoutMs: 30000
+        failOnStartupError: false
+    - id: travelkit-amap-mcp
+      name: '@deepseek-ai/dsh-mcp-manager/server'
+      config:
+        serverName: travelkit_amap
+        transport: streamable-http
+        url: 'https://mcp.amap.com/mcp?key=${credential:AMAP_MAPS_API_KEY}'
+        startupTimeoutMs: 30000
+        toolCallTimeoutMs: 45000
+        failOnStartupError: false
+    - id: dsh-travel-planner
+      name: '@local/dsh-travel-planner'

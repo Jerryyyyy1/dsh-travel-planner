@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Travel planning assistant",
+    "description": "Plan trips in mainland China with live 12306 rail availability, Open-Meteo weather, Amap maps and the official Meituan travel CLI. Ships the travel-plan skill plus Meituan's meituan-travel skill and follows a constraint-first workflow: verify transport and weather, group sights by area, then produce a sourced itinerary, budget and pre-trip checklist. Requires the local runtime packages, an Amap web-service key and a Meituan personal developer CLI token. It only researches and plans; it never books or pays."
+  }
+}

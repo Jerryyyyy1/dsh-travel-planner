@@ -1,0 +1,52 @@
+{
+  "name": "@local/dsh-travel-planner",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "DSH travel-planning bundle: evidence-first workflows, 12306/Open-Meteo/Amap MCP connections, Meituan travel Skill, and an adaptive offline HTML report engine.",
+  "icon": "icon.svg",
+  "main": "index.js",
+  "bin": {
+    "dsh-travel-report": "./scripts/report/cli.mjs"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "test": "node --check scripts/report/adapt.mjs && node --check scripts/report/osm-basemap.mjs && node --check scripts/report/validate.mjs && node --check scripts/report/render.mjs && node --check scripts/report/cli.mjs && node scripts/report/cli.mjs examples/hangzhou.json --validate-only && node scripts/report/smoke-adapt.mjs examples/hangzhou.json examples/assets",
+    "smoke": "node scripts/report/smoke-adapt.mjs examples/hangzhou.json examples/assets",
+    "validate": "node scripts/report/cli.mjs examples/hangzhou.json --validate-only"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./report": "./scripts/report/render.mjs",
+    "./report/validate": "./scripts/report/validate.mjs",
+    "./report/adapt": "./scripts/report/adapt.mjs",
+    "./report/osm-basemap": "./scripts/report/osm-basemap.mjs"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.template.yml",
+    "scripts/setup.mjs",
+    "skills",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "docs/PITFALLS.md",
+    "docs/UPGRADE-1.1.md",
+    "scripts/report",
+    "examples"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

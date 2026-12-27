@@ -1,0 +1,23 @@
+# Machine-local runtime and generated patch (see scripts/setup.mjs)
+runtime/
+cordis.patch.local.yml
+
+# Generated reports and local design-studio settings
+examples/*.html
+examples/page-settings.json
+*.report.html
+
+# Credentials and raw tool outputs — never commit
+.env
+.env.*
+*.key
+*.pem
+docs/evidence/
+
+# Node / OS / editor
+node_modules/
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
