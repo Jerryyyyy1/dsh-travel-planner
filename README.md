@@ -13,19 +13,19 @@
 | MCP | `travelkit_amap` | 高德地图 POI 搜索、周边搜索、详情、步行/驾车/骑行/公交路线、天气 |
 | 报告 | `scripts/report` | 将已核验的行程规格渲染为自包含离线 HTML；真实坐标矢量底图 + 自适应版式，0 外部加载 |
 
-Host 入口只有 `index.js`：读取 `skills/` 下两份 `SKILL.md` 并向 `ctx.skills` 注册，无需构建。数据连接由生成的 `cordis.patch.yml` 插入。
+Host 入口只有 `index.js`：读取 `skills/` 下两份 `SKILL.md` 并向 `ctx.skills` 注册，无需构建。数据连接由随仓库提供的 `cordis.patch.yml` 插入。
 
 ## 安装（跨机器）
 
 ```bash
-npm run setup            # 安装 MCP 运行时依赖到 ./runtime，并生成本机 cordis.patch.yml
+npm run setup            # 安装 MCP 运行时依赖到 ./runtime
 npm test                 # 语法 + 规格校验 + 35 项冒烟测试（无需任何密钥）
 ```
 
 - 在 DSH 的 **插件 → 添加插件** 选择本目录，或调用 `plugin_manager.install_bundle`。
 - 在 DSH 凭据中录入 `AMAP_MAPS_API_KEY`（高德「Web服务」类型 Key）；配置中只引用 `${credential:AMAP_MAPS_API_KEY}`，仓库不含明文密钥。
 - 美团酒旅使用个人开发者 Token + 官方 CLI，Token 由美团 CLI 自身配置，插件与日志不回显。
-- `runtime/` 与 `cordis.patch.yml` 为本机产物，已加入 `.gitignore`，不会提交。
+- `cordis.patch.yml` 随仓库提交，使用 `node` 与 `./runtime` 相对路径；`runtime/` 与可选的 `cordis.patch.local.yml` 为本机产物，已加入 `.gitignore`。若相对路径在你的 DSH 安装下不解析，运行 `npm run setup -- --local` 生成绝对路径版 `cordis.patch.local.yml` 并用它替换 `cordis.patch.yml`。
 
 ## 用法
 
@@ -60,10 +60,10 @@ node scripts/report/cli.mjs <report.json> -o trip.html --companions 亲子 --ref
 
 ## 排查
 
-- **没有 `mcp__travelkit_*` 工具**：先确认 `npm run setup` 已执行、`cordis.patch.yml` 已生成；再查 DSH 凭据 `AMAP_MAPS_API_KEY` 是否有效，以及 profile 中是否残留旧的手工 `travel_*` 条目。
+- **没有 `mcp__travelkit_*` 工具**：先确认 `npm run setup` 已执行、`./runtime` 依赖已安装；若 MCP 启动仍报路径错误，运行 `npm run setup -- --local` 并用生成的 `cordis.patch.local.yml` 替换 `cordis.patch.yml`；再查 DSH 凭据 `AMAP_MAPS_API_KEY` 是否有效，以及 profile 中是否残留旧的手工 `travel_*` 条目。
 - **技能重复或旧版**：确认旧的 `@local/dsh-travel-skill` 已从 profile 依赖与 bundles 移除。
 - **`npm test` 失败**：先看报错字段并修 `report.json`，不要绕过 `validateReport()`；视觉改动需附桌面与移动两档截图。
 
 ## 文件
 
-`package.json`、`index.js`、`cordis.patch.template.yml`、`scripts/setup.mjs`、`icon.svg`、`locale/{zh,en}.json`、`skills/{travel-plan,meituan-travel}/`、`scripts/report/`、`docs/{PITFALLS.md,UPGRADE-1.1.md}`、`examples/hangzhou.json`、`LICENSE`、`CHANGELOG.md`、`CONTRIBUTING.md`。
+`package.json`、`index.js`、`cordis.patch.yml`、`cordis.patch.template.yml`、`scripts/setup.mjs`、`icon.svg`、`locale/{zh,en}.json`、`skills/{travel-plan,meituan-travel}/`、`scripts/report/`、`docs/{PITFALLS.md,UPGRADE-1.1.md}`、`examples/hangzhou.json`、`LICENSE`、`CHANGELOG.md`、`CONTRIBUTING.md`。

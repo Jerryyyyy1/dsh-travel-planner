@@ -1,7 +1,8 @@
 # DSH Cordis patch template for dsh-travel-planner.
-# Run `npm run setup` to install the MCP runtime packages into ./runtime/,
-# then install this folder as a DSH bundle (or run `npm run setup -- --local`
-# to rewrite cordis.patch.yml with absolute paths for this machine).
+# Run `npm run setup` to install the MCP runtime packages into ./runtime/.
+# Run `npm run setup -- --local` to generate cordis.patch.local.yml with
+# absolute paths for this machine, if the relative paths in cordis.patch.yml
+# do not resolve under your DSH installation.
 # The Amap key is supplied by the DSH credential store, never committed here.
 - insert:
     - id: travelkit-12306-mcp

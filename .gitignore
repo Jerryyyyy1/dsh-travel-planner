@@ -1,4 +1,4 @@
-# Machine-local runtime and generated patch (see scripts/setup.mjs)
+# Machine-local runtime and optional local patch override (see scripts/setup.mjs)
 runtime/
 cordis.patch.local.yml
 
