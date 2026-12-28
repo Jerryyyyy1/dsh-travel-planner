@@ -36,6 +36,7 @@
     "cordis.patch.yml",
     "cordis.patch.template.yml",
     "scripts/setup.mjs",
+    "screenshots.json",
     "skills",
     "locale/*.json",
     "icon.svg",

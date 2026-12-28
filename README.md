@@ -66,4 +66,4 @@ node scripts/report/cli.mjs <report.json> -o trip.html --companions 亲子 --ref
 
 ## 文件
 
-`package.json`、`index.js`、`cordis.patch.yml`、`cordis.patch.template.yml`、`scripts/setup.mjs`、`icon.svg`、`locale/{zh,en}.json`、`skills/{travel-plan,meituan-travel}/`、`scripts/report/`、`docs/{PITFALLS.md,UPGRADE-1.1.md}`、`examples/hangzhou.json`、`LICENSE`、`CHANGELOG.md`、`CONTRIBUTING.md`。
+`package.json`、`index.js`、`cordis.patch.yml`、`cordis.patch.template.yml`、`scripts/setup.mjs`、`screenshots.json`、`icon.svg`、`locale/{zh,en}.json`、`skills/{travel-plan,meituan-travel}/`、`scripts/report/`、`docs/{preview-hangzhou.png,PITFALLS.md,UPGRADE-1.1.md}`、`examples/hangzhou.json`、`LICENSE`、`CHANGELOG.md`、`CONTRIBUTING.md`。
