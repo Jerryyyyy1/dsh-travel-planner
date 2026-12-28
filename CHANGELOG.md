@@ -2,6 +2,13 @@
 
 All notable changes to `dsh-travel-planner` are documented here. Dates use Asia/Shanghai.
 
+## 1.3.0 — 2026-12-28
+
+### Added
+- **DIY settings page** at **Settings → 旅行规划** (`client.js`, `settings.section` + `settings.section.icon`): default departure city, budget tier, travel pace, "下一轮建议" toggle, and on/off switches for the `travel-plan` and `meituan-travel` skills.
+- Same-origin `/api/dsh-travel-planner/settings` route backed by `$DSH_HOME/plugin-settings/dsh-travel-planner.json` with cross-site rejection and validation; defaults are injected into the system prompt only when the user has not specified them in the current conversation.
+- `package.json` now declares `dsh.client` for the Web client; `test/settings.test.mjs` and `test/ui-check.mjs` added (React + jsdom mount check).
+
 ## 1.2.0 — 2026-12-28 (GitHub release)
 
 ### Added
